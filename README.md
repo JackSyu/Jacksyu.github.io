@@ -1,17 +1,9 @@
-# Bo Xu GitHub Pages Homepage
+# Bo Xu · Research homepage
 
-This package is ready to upload to the root of `jacksyu.github.io`.
+Open index.html directly or serve the repository root as a static site.
+Use ?lang=zh for Chinese and #sky, #harness, #harness-garage, #reality, #scan, #garage, #rgb or #publications for direct links.
 
-Files:
-- `index.html`: complete homepage.
-- `assets/papers/*.jpg`: paper thumbnails.
-- `thumbnail_manifest.json`: thumbnail source notes.
-
-Important note:
-- `urtpm.jpg`, `kdformer.jpg`, and `sdetr.jpg` are cropped from the PDFs uploaded in the conversation.
-- The remaining thumbnails are generated themed graphics to avoid empty cards. Replace them with real paper figure crops later if you provide the PDFs.
-
-Deploy:
-1. Upload all files/folders to the GitHub repository root.
-2. Make sure GitHub Pages is enabled for the main branch.
-3. Visit https://jacksyu.github.io
+- index.html and style.css contain the profile and responsive layout.
+- feed.js holds the ordered posts. Each post ID maps to assets/feed/ID.mp4 and ID.jpg. Use web-ready H.264 with fast start. The first item in each text pair is English and the second is Chinese.
+- papers.js holds the paper list, citation keys and filters. See thumbnail_manifest.json for image sources.
+- Review footage for public release before pushing to GitHub Pages. Keep source recordings and internal documents out of the public repository.

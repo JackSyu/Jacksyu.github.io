@@ -1,6 +1,10 @@
 {
   "policy": "Publication thumbnails must come from official paper PDFs or official paper/conference pages. Generated illustrative graphics are not used.",
   "thumbnails": {
+    "bidrive.jpg": {
+      "method": "author_provided_conference_poster",
+      "source": "https://neurips.cc/virtual/2026/poster/151040"
+    },
     "eam-vtg.jpg": {
       "method": "official_conference_page_screenshot",
       "source": "https://cmsworkshops.com/ICASSP2026/view_paper.php?PaperNum=16795",
