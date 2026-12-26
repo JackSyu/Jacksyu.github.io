@@ -41,6 +41,39 @@ const notes = [
     title:['Inside a garage, what does the ceiling hide?', '拿掉地库顶板，能看清车与立柱的距离吗？'],
     body:['I follow the car down the aisle, then remove the ceiling in the reconstruction to look down from seven meters. Watch the pillars and parking lines in the side-by-side views. In the final shot I freeze the scene and move only the camera.', '从低位跟车和车侧环绕开始，第 12 秒切到去顶后的 7 米俯视。对照实拍前视，看看立柱、车位线和车身的相对位置。最后一个镜头里，我固定了场景时间，只让相机绕车移动。'],
     detail:['The two half-speed comparisons show the synthesized view on the left, the 3D Gaussian splatting input above right and the original front camera below it. The front camera is a reference from a different viewpoint.', '两段半速对照中，左侧是合成视角，右上是 3DGS 输入，右下是同一时刻的实拍前视。实拍画面和合成画面的机位不同。']
+  },
+  {
+    id:'earth', project:'The Wandering Earth 3 · Blender', time:'1:10', source:'7538594606503014401',
+    title:['🚀 From a snowy mountain range to outer space, all in 70 seconds. 🌍','🚀 从雪山到太空，只用 70 秒。🌍'],
+    body:[`Inspired by a Bilibili creator (偷偷成精的咸鱼) who recreated a sequence from The Wandering Earth 3 trailer using GPT-6.3-Astra and Blender, I decided to give it a try myself.
+And it worked! 🎉
+
+Using Codex and Blender, I successfully recreated the same 70-second sequence, combining procedural 3D modeling, camera trajectory reconstruction, texture reprojection, and cinematic compositing.
+What fascinated me most was watching an AI agent autonomously write Blender scripts, render scenes, compare the results against the original footage, and iteratively refine them.
+
+🎬 The video below shows four synchronized views:
+🎞️ Reference — Original movie footage
+🎨 Blender Composite — My recreation
+🔷 Wireframe — Underlying 3D geometry
+📹 Director’s View — Camera movement, trajectory, and field of view within the 3D scenes`,
+    `看到 B 站 UP 主「偷偷成精的咸鱼」用 GPT-6.3-Astra 和 Blender 复现《流浪地球 3》预告片中的一段镜头，我也决定试一试。
+还真做成了！🎉
+
+我用 Codex 和 Blender 复现了同一段 70 秒的镜头，结合了程序化三维建模、相机轨迹重建、纹理重投影和影视合成。
+最让我着迷的是，看着 AI 智能体自己编写 Blender 脚本、渲染场景，再把结果和原片逐一对比，反复调整。
+
+🎬 下面四个视角同步播放
+🎞️ 原片参考 — 预告片画面
+🎨 Blender 合成 — 我的复现效果
+🔷 线框 — 底层三维几何结构
+📹 导演视角 — 三维场景中的相机运动、轨迹和取景范围`],
+    detail:[`There’s still room for improvement, particularly in atmospheric effects, lighting, and geometric details. But seeing how far AI agents can take a complex 3D production workflow is genuinely exciting.
+It makes me wonder how much of the traditional VFX production pipeline AI agents will be able to handle in the near future. 🤖
+Huge credit to the original Bilibili creator for the inspiration! 🙌`,
+    `大气效果、灯光和几何细节还有提升空间。看到 AI 智能体已经能完成这么复杂的三维制作流程，真的很兴奋。
+这也让我好奇，未来几年，传统影视特效制作中的哪些环节能交给 AI 智能体？🤖
+特别感谢 B 站 UP 主「偷偷成精的咸鱼」带来的灵感！🙌`],
+    tags:'#ai #openai #codex #blender #aiagents #computergraphics #vfx #generativeai #thewanderingearth3'
   }
 ];
 const avatar = 'assets/profile/bo-xu-avatar.jpeg';
@@ -60,6 +93,7 @@ document.querySelector('#posts').innerHTML = notes.map(n=>`
     ${n.id==='harness'?'<button class="source" data-seek="78" data-cn="1:18 路口绕行决策">1:18 Detour planning</button>':''}
     ${n.id==='harness'?'<a class="source" href="#harness-garage" data-cn="看地库恢复案例 ↓">Garage recovery ↓</a>':''}
     ${n.id==='harness-garage'?'<button class="source" data-seek="90" data-cn="▶ 1:30 看历史回退">▶ 1:30 Watch the reverse maneuver</button>':''}
+    ${n.id==='earth'?'<div><button class="source" data-seek="22" data-cn="0:22 查看导演机位">0:22 Camera path</button><a class="source" href="https://www.bilibili.com/video/BV1nryMzpEQA/" data-cn="灵感来源 · 偷偷成精的咸鱼 ↗">Inspiration · 偷偷成精的咸鱼 ↗</a></div>':''}
     ${n.tags? `<small class="tags">${n.tags}</small>`:''}
     ${n.detail?`<details><summary data-cn="实验笔记">Experiment notes</summary>${pair(n.detail)}</details>`:''}
     <a class="source" href="assets/feed/${n.id}.mp4${n.project==="Reality View"?"?v=2":""}" download="${n.id}.mp4" data-cn="下载完整视频 ↓">Download video ↓</a>
