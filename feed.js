@@ -1,8 +1,15 @@
 const notes = [
   {
-    id:'sky', project:'SkyDive-Sim', time:'5:50', source:'7540624771714031616',
-    title:['Can I interrupt the simulator mid-sentence?', '智能体说到一半，能打断它吗？'],
-    body:['I asked the agent to describe the road, then cut in at 0:13 to switch cameras. A few seconds later, I added three signs and changed just the second one. The agent has to keep track of what “the second one” means as the scene changes.', '我先让智能体描述路况，在第 13 秒打断它，切到跟车视角。接着，我让它加三块路牌，再把「第二块」改成限速 30。场景在变，智能体得记住我说的「第二块」指的是哪个对象。'],
+    id:'rgb',project:'RGB2SIM',time:'0:39',source:'7541488885164548096',
+    title:["RGB2SIM | How close can simulation get to reality?", "RGB2SIM｜仿真能有多接近真实世界？"],
+    body:["From real-world RGB footage to a fully editable, simulation-ready 3D environment.\nThis time, I focused on the details that make a difference.\n\n💡 Dynamic headlights and volumetric lighting\n✨ Material fidelity and realistic reflections\n🎥 Multi-angle driving sequences\n📐 Quantitative reconstruction accuracy checks\n\nThe closer you look, the harder it gets to tell what's real.", "从实拍 RGB 视频出发，重建一个可自由编辑、能直接用于仿真的三维环境。\n这一次，我把精力放在了影响真实感的细节上。\n\n💡 动态车灯和体积光\n✨ 材质还原和逼真的反射\n🎥 多视角行车画面\n📐 重建精度的定量验证\n\n越仔细看，越难分清哪边是实拍。"],
+    tags:"#rgb2sim #real2sim #autonomousdriving #simulation #3dreconstruction #digitaltwin",
+  },
+  {
+    id:'sky', project:'SkyDive-Sim', time:'5:50', source:'7540076673044729856',
+    title:["🚀 SkyDive-Sim | An AI-Native Simulation Platform with Full-Duplex Interaction", "🚀 SkyDive-Sim｜支持全双工交互的 AI 原生仿真平台"],
+    body:["I'm currently developing SkyDive-Sim, an AI-powered simulation platform that enables real-time creation and manipulation of autonomous driving scenarios through natural conversation.\nThe agent can listen, observe, and execute actions while allowing users to interrupt and modify instructions on the fly.\n\n🎙️ Full-duplex voice interaction\n🚗 Dynamic traffic scenario generation and vehicle control\n🌍 AI-assisted scene editing and real-world map reconstruction\n👁️ Real-time multimodal perception and reasoning\n\nBuilt on CARLA, exploring how multimodal AI agents can accelerate simulation development and autonomous driving validation.\nStill a work in progress. More to come!", "我正在开发 SkyDive-Sim，一个由 AI 驱动的仿真平台。通过自然对话，就能实时创建和调整自动驾驶场景。\n智能体可以一边听、一边观察和执行操作，用户随时都能打断它、修改指令。\n\n🎙️ 全双工语音交互\n🚗 动态交通场景生成和车辆控制\n🌍 AI 辅助场景编辑与真实世界地图重建\n👁️ 实时多模态感知与推理\n\n我在 CARLA 上搭建了这个平台，探索多模态智能体如何加快仿真开发和自动驾驶验证。\n还在开发中，后续会继续分享！"],
+    tags:"#skydivesim #fullduplexai #physicalai #autonomousdriving #multimodalai #aiagents #carla #simulation",
     detail:['I built the voice interface to edit a running simulation. For a controlled test, I hold the start pose and random seed fixed, remove one sign and compare the routes the vehicle actually takes.', '我做这套全双工语音接口，是为了在仿真运行时直接编辑场景。做对照实验时，我会固定起点和随机种子，只移除一块导向牌，再比较车辆实际走过的路线。']
   },
   {
@@ -25,19 +32,15 @@ const notes = [
   },
   {
     id:'scan',project:'Real2Sim',time:'0:57',source:'7541006086938677248',
-    title:['A garage ramp measured 4.41 m. My reconstruction gave 4.43 m.', '坡道实测落差 4.41 米，重建结果是 4.43 米'],
-    body:['A convincing render can still be the wrong size. I rebuilt a garage from RGB video in CARLA, then checked the drop from B3 to B4 against the recorded vehicle poses. On this ramp the difference was two centimeters.', '画面看着像，尺寸也对吗？我从 RGB 视频重建了一个可在 CARLA 中驾驶的地库，用实车位姿记录核对 B3 到 B4 的落差。这一段坡道相差两厘米。']
+    title:["🚀 From v1 to v9.6 — Closing the Reality Gap", "🚀 从 v1 到 v9.6，缩小仿真与现实的差距"],
+    body:["Remember the v1 reconstruction I shared earlier? Here’s how far it’s come.\nFrom real-world RGB footage to an editable, simulation-ready CARLA environment.\n\n✨ More realistic materials, reflections and dynamic headlights.\n📐 84.7% reduction in sign reprojection error (v9.5 → v9.6).\n📏 Ramp elevation drop: 4.43 m reconstructed vs. 4.41 m recorded.\n\n🎬 Watch the last few seconds. Can you still tell reality from simulation?", "还记得我之前分享的 v1 重建结果吗？来看看现在的效果。\n从实拍 RGB 视频出发，重建出可编辑、可直接用于仿真的 CARLA 环境。\n\n✨ 更逼真的材质、反射和动态车灯。\n📐 从 v9.5 到 v9.6，标牌重投影误差降低了 84.7%。\n📏 坡道落差，重建值 4.43 米，实测值 4.41 米。\n\n🎬 看看最后几秒，你还能分清实拍和仿真吗？"],
+    tags:"#real2sim #carla #autonomousdriving #digitaltwin #physicalai",
   },
   {
     id:'garage',project:'Reality View',time:'0:28',
     title:['Inside a garage, what does the ceiling hide?', '拿掉地库顶板，能看清车与立柱的距离吗？'],
     body:['I follow the car down the aisle, then remove the ceiling in the reconstruction to look down from seven meters. Watch the pillars and parking lines in the side-by-side views. In the final shot I freeze the scene and move only the camera.', '从低位跟车和车侧环绕开始，第 12 秒切到去顶后的 7 米俯视。对照实拍前视，看看立柱、车位线和车身的相对位置。最后一个镜头里，我固定了场景时间，只让相机绕车移动。'],
     detail:['The two half-speed comparisons show the synthesized view on the left, the 3D Gaussian splatting input above right and the original front camera below it. The front camera is a reference from a different viewpoint.', '两段半速对照中，左侧是合成视角，右上是 3DGS 输入，右下是同一时刻的实拍前视。实拍画面和合成画面的机位不同。']
-  },
-  {
-    id:'rgb',project:'RGB2SIM',time:'0:39',source:'7541488885164548096',
-    title:['Headlights put the reconstruction to the test', '打开车灯，看看重建经不经得起推敲'],
-    body:['I drove through the reconstructed garage with the headlights on. Follow the light across the concrete and the reflections on the car as the viewing angle changes. These are details I can miss in a still frame.', '我让车开着灯驶过重建的地库。注意光束扫过混凝土墙面的过程，再看车身反光如何随视角变化。这些细节在单帧里很容易被忽略。']
   }
 ];
 const avatar = 'assets/profile/bo-xu-avatar.jpeg';
@@ -57,6 +60,7 @@ document.querySelector('#posts').innerHTML = notes.map(n=>`
     ${n.id==='harness'?'<button class="source" data-seek="78" data-cn="1:18 路口绕行决策">1:18 Detour planning</button>':''}
     ${n.id==='harness'?'<a class="source" href="#harness-garage" data-cn="看地库恢复案例 ↓">Garage recovery ↓</a>':''}
     ${n.id==='harness-garage'?'<button class="source" data-seek="90" data-cn="▶ 1:30 看历史回退">▶ 1:30 Watch the reverse maneuver</button>':''}
+    ${n.tags? `<small class="tags">${n.tags}</small>`:''}
     ${n.detail?`<details><summary data-cn="实验笔记">Experiment notes</summary>${pair(n.detail)}</details>`:''}
     <a class="source" href="assets/feed/${n.id}.mp4${n.project==="Reality View"?"?v=2":""}" download="${n.id}.mp4" data-cn="下载完整视频 ↓">Download video ↓</a>
     ${n.source?`<a class="source" href="https://www.linkedin.com/feed/update/urn:li:activity:${n.source}/" data-cn="领英原帖 ↗">LinkedIn post ↗</a>`:''}
