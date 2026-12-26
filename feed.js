@@ -18,10 +18,10 @@ const notes = [
     detail:['I separated trajectory checks from execution so I could compare the agent’s proposed maneuver with the actual vehicle motion. This edited simulation replay combines multiple segments at different speeds. Navigation controls the final approach to elevator lobby 6 with the VLA bypassed.', '我把候选轨迹校验和实际执行分开记录，方便对照智能体的方案与车辆真正走过的路线。视频由多段仿真记录变速剪辑而成。最后驶向 6 号电梯厅时，由导航路线控车，VLA 处于旁路状态。']
   },
   {
-    id:'reality',project:'Reality View',time:'0:03',loop:true,
-    title:['What would the intersection look like from above?', '如果把相机移到路口上方，会看到什么？'],
-    body:['I reconstructed a moving intersection from onboard cameras and rendered this orbit. Watch the edges of the bus as the viewpoint shifts. A moving camera reveals surfaces that were hidden in the original views.', '我用多路车载影像重建了这个有车流的路口，再从空中绕拍。留意公交车边缘，随着虚拟相机移动，原来被挡住的区域逐渐露出来。'],
-    detail:['In my offline prototype I combine camera calibration, depth and geometry to trace rendered pixels back to source views. The question is where the cameras supply evidence and where the renderer has to fill a gap.', '在离线原型中，我结合相机标定、深度和几何先验，把渲染像素追溯到实拍视角，检查哪些区域有观测依据，哪些区域只能靠推断补全。']
+    id:'reality',project:'Reality View',time:'0:31',
+    title:['How does a street change as the camera rises?', '把相机从车后升到路口上空，会看见什么？'],
+    body:['I start behind the car on a tree-lined avenue, then lift the virtual camera to seven meters. At 0:17, watch the bus and the crosswalk from two heights and a moving orbit. The comparison shots pair each synthesized view with the 3D Gaussian splatting input and the real front camera.', '先在林荫道上跟车，再把虚拟相机升到 7 米。第 17 秒开始，留意路口的公交车和斑马线，比较 7.5 米、12.5 米跟车视角和动态环绕下的遮挡变化。对照镜头里，左侧是合成视角，右侧是 3DGS 输入和实拍前视。'],
+    detail:['I use calibrated cameras, depth and geometry to trace pixels back to the source views. I slowed the comparison shots to half speed to make changes along lane markings and vehicle edges easier to see.', '我结合相机标定、深度和几何先验，把像素追溯到实拍视角。对照片段以半速播放，方便观察车道线和车身边缘的变化。']
   },
   {
     id:'scan',project:'Real2Sim',time:'0:57',source:'7541006086938677248',
@@ -29,9 +29,10 @@ const notes = [
     body:['A convincing render can still be the wrong size. I rebuilt a garage from RGB video in CARLA, then checked the drop from B3 to B4 against the recorded vehicle poses. On this ramp the difference was two centimeters.', '画面看着像，尺寸也对吗？我从 RGB 视频重建了一个可在 CARLA 中驾驶的地库，用实车位姿记录核对 B3 到 B4 的落差。这一段坡道相差两厘米。']
   },
   {
-    id:'garage',project:'Reality View',time:'0:03',loop:true,
-    title:['Freeze the car. Move the camera.', '定住车，只移动相机'],
-    body:['I held one moment in the garage and moved the viewpoint around the car. Watch the parking lines beside the pillars. Holding time fixed helps isolate what changes with viewpoint alone.', '我固定了地库里的一个时刻，让视点绕车移动。可以盯着立柱旁的车位线看。把时间固定下来，就能单独检查视角变化带来的遮挡和几何偏差。']
+    id:'garage',project:'Reality View',time:'0:28',
+    title:['Inside a garage, what does the ceiling hide?', '拿掉地库顶板，能看清车与立柱的距离吗？'],
+    body:['I follow the car down the aisle, then remove the ceiling in the reconstruction to look down from seven meters. Watch the pillars and parking lines in the side-by-side views. In the final shot I freeze the scene and move only the camera.', '从低位跟车和车侧环绕开始，第 12 秒切到去顶后的 7 米俯视。对照实拍前视，看看立柱、车位线和车身的相对位置。最后一个镜头里，我固定了场景时间，只让相机绕车移动。'],
+    detail:['The two half-speed comparisons show the synthesized view on the left, the 3D Gaussian splatting input above right and the original front camera below it. The front camera is a reference from a different viewpoint.', '两段半速对照中，左侧是合成视角，右上是 3DGS 输入，右下是同一时刻的实拍前视。实拍画面和合成画面的机位不同。']
   },
   {
     id:'rgb',project:'RGB2SIM',time:'0:39',source:'7541488885164548096',
@@ -47,15 +48,17 @@ document.querySelector('#posts').innerHTML = notes.map(n=>`
       <button data-share="${n.id}" data-cn="复制链接">Copy link</button></div>
     ${pair(n.title,'h3')}${pair(n.body)}
     <div class="player">
-      <video playsinline preload="none" ${n.loop?'loop muted':''} controls poster="assets/feed/${n.id}.jpg" src="assets/feed/${n.id}.mp4" aria-label="${n.project} demo"></video>
+      <video playsinline preload="none"  controls poster="assets/feed/${n.id}.jpg${n.project==="Reality View"?"?v=2":""}" src="assets/feed/${n.id}.mp4${n.project==="Reality View"?"?v=2":""}" aria-label="${n.project} demo"></video>
       <button aria-label="Play ${n.project}"><span>▶</span><small>${n.time}</small></button>
     </div>
+    ${n.id==='reality'?'<div><button class="source" data-seek="6" data-cn="0:06 俯视对照">0:06 Overhead comparison</button><button class="source" data-seek="17" data-cn="0:17 路口多视角">0:17 Intersection views</button></div>':''}
+    ${n.id==='garage'?'<div><button class="source" data-seek="12" data-cn="0:12 地库去顶">0:12 Cutaway</button><button class="source" data-seek="24" data-cn="0:24 定格环绕">0:24 Frozen orbit</button></div>':''}
     ${n.id==='sky'?'<div><button class="source" data-seek="174" data-cn="2:54 添加高架桥">2:54 Add an overpass</button><button class="source" data-seek="215" data-cn="3:35 切换地库">3:35 Garage</button><button class="source" data-seek="303" data-cn="5:03 行人突现">5:03 Pedestrian</button></div>':''}
     ${n.id==='harness'?'<button class="source" data-seek="78" data-cn="1:18 路口绕行决策">1:18 Detour planning</button>':''}
     ${n.id==='harness'?'<a class="source" href="#harness-garage" data-cn="看地库恢复案例 ↓">Garage recovery ↓</a>':''}
     ${n.id==='harness-garage'?'<button class="source" data-seek="90" data-cn="▶ 1:30 看历史回退">▶ 1:30 Watch the reverse maneuver</button>':''}
     ${n.detail?`<details><summary data-cn="实验笔记">Experiment notes</summary>${pair(n.detail)}</details>`:''}
-    <a class="source" href="assets/feed/${n.id}.mp4" download="${n.id}.mp4" data-cn="下载完整视频 ↓">Download video ↓</a>
+    <a class="source" href="assets/feed/${n.id}.mp4${n.project==="Reality View"?"?v=2":""}" download="${n.id}.mp4" data-cn="下载完整视频 ↓">Download video ↓</a>
     ${n.source?`<a class="source" href="https://www.linkedin.com/feed/update/urn:li:activity:${n.source}/" data-cn="领英原帖 ↗">LinkedIn post ↗</a>`:''}
   </article>`).join('');
 document.querySelectorAll('video').forEach(v=>{
