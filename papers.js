@@ -103,7 +103,7 @@
         authors: "Guanze Liu, <b>Bo Xu</b>, Han Huang, Cheng Lu, Yandong Guo",
         venue: "ICASSP 2022",
         year: 2022,
-        category: "Vision",
+        category: "Detection",
         badge: "SALIENT OBJECT DETECTION",
         desc: "A two-stage predict-refine transformer framework for salient object detection with improved boundary details."
       },
@@ -114,7 +114,7 @@
         authors: "Ziwen Li, <b>Bo Xu</b>, Han Huang, Cheng Lu, Yandong Guo",
         venue: "WACV 2022",
         year: 2022,
-        category: "Vision",
+        category: "Pose",
         badge: "3D HUMAN UNDERSTANDING",
         desc: "A two-stream video inference framework for stable human body pose and shape estimation from RGB videos."
       },
@@ -216,6 +216,7 @@
     }
 
     function render(filter = 'All') {
+      buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===filter)));
       const items = filter === 'All' ? publications : publications.filter(p => p.category === filter);
       pubGrid.innerHTML = items.sort((a,b)=>b.year-a.year).map(p => `
         <article class="pub-card">
@@ -247,3 +248,91 @@
       render(btn.dataset.filter);
     }));
     render();
+
+// One primary topic per post. Paper topics come from the publication records.
+const videoFields = [
+  ['Simulation','仿真与场景重建',['rgb','sky','scan']],
+  ['Driving recovery','驾驶异常恢复',['harness','harness-garage']],
+  ['Novel view synthesis','新视角合成',['reality','garage']],
+  ['3D animation','三维动画',['earth']]
+];
+const videoNames = {
+  harness:['Road','道路'], 'harness-garage':['Garage','地库'],
+  reality:['Street','街景'],garage:['Garage','地库']
+};
+const chart = document.querySelector('#bars');
+const videoIndex = document.querySelector('#videos');
+const modes = document.querySelectorAll('.switch button');
+function renderFields(){
+  const cn=document.documentElement.lang==='zh-CN';
+  const skills=modes[2].getAttribute('aria-pressed')==='true';
+  document.querySelector('#method').hidden=skills;
+  if(skills){
+    const evidence=[
+      ['Interactive simulation','交互式仿真','SkyDive-Sim','sky'],
+      ['Scene reconstruction','场景重建','RGB2SIM','rgb'],
+      ['Agent recovery','智能体异常恢复','VLA-Harness','harness-garage'],
+      ['Novel view synthesis','新视角合成','Reality View','reality'],
+      ['Trajectory planning','轨迹规划','BiDrive','publications'],
+      ['Image & video matting','图像与视频抠图','ICCV · AAAI','Matting'],
+      ['Audio-visual speech','视听语音识别','CVPR','Speech']
+    ];
+    chart.innerHTML=evidence.map(([en,zh,proof,key])=>{
+      const filter=[...buttons].find(b=>b.dataset.filter===key);
+      return `<a class="skill" href="#${filter?'publications':key}" data-key="${key}"><span>${cn?zh:en}</span><time>${proof} ↗</time></a>`;
+    }).join('');
+    chart.querySelectorAll('.skill').forEach(a=>a.onclick=()=>{
+      const filter=[...buttons].find(b=>b.dataset.filter===a.dataset.key);
+      if(filter)filter.click();
+      else if(a.dataset.key==='publications')buttons[0].click();
+    });
+    return;
+  }
+  const papers=modes[1].getAttribute('aria-pressed')==='true';
+  const groups=papers ? [...buttons].slice(1).map(b=>[
+    b.dataset.en,b.dataset.cn,publications.filter(p=>p.category===b.dataset.filter),b
+  ]).sort((a,b)=>b[2].length-a[2].length) : videoFields;
+  const total=papers?publications.length:notes.length;
+  chart.replaceChildren();
+  groups.forEach(([en,zh,items,filter])=>{
+    const row=document.createElement('button');
+    row.className='bar';
+    row.innerHTML=`<span>${cn?zh:en}</span><strong>${items.length} / ${total}</strong><i><i style="width:${100*items.length/total}%"></i></i>`;
+    const list=document.createElement('div');
+    if(filter){
+      row.onclick=()=>{
+        filter.click();
+        location.hash='publications';
+        document.querySelector('#publications').scrollIntoView();
+        filter.focus({preventScroll:true});
+      };
+    }else{
+      list.hidden=true;
+      row.setAttribute('aria-expanded','false');
+      items.forEach(id=>list.append(videoIndex.querySelector('a[href="#'+id+'"]').cloneNode(true)));
+      row.onclick=()=>{
+        list.hidden=!list.hidden;
+        row.setAttribute('aria-expanded',String(!list.hidden));
+      };
+    }
+    chart.append(row,list);
+  });
+}
+function updateSidebar(){
+  const cn=document.documentElement.lang==='zh-CN';
+  videoIndex.innerHTML=notes.map(n=>{
+    const topic=videoNames[n.id];
+    const name=n.id==='earth'?(cn?'流浪地球 3':'The Wandering Earth 3'):n.project;
+    return `<a href="#${n.id}">${name}${topic?' · '+topic[+cn]:''}<time>${n.time}</time></a>`;
+  }).join('');
+  modes[0].textContent=cn?notes.length+' 条视频':'Videos ('+notes.length+')';
+  modes[1].textContent=cn?publications.length+' 篇论文':'Papers ('+publications.length+')';
+  renderFields();
+}
+modes.forEach(mode=>mode.onclick=()=>{
+  modes.forEach(b=>b.setAttribute('aria-pressed',String(mode===b)));
+  renderFields();
+});
+document.querySelector('#lang').addEventListener('click',updateSidebar);
+document.querySelectorAll('a[href="#publications"]').forEach(link=>link.addEventListener('click',()=>buttons[0].click()));
+updateSidebar();

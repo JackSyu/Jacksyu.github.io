@@ -5,31 +5,48 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bo Xu 徐博 · Embodied AI & Autonomous Driving</title>
 <meta name="description" content="Bo Xu at XPENG. Video research notes on SkyDive-Sim, VLA-Harness and Reality View, and academic papers including BiDrive at NeurIPS 2026.">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body id="about">
 <header><nav><a class="brand" href="#about">Bo Xu <span>徐博</span></a>
-<a href="#research" data-cn="研究动态">Research</a><a href="#publications" data-cn="学术论文">Papers</a>
+<a href="#focus" data-cn="研究领域">Fields</a><a href="#research" data-cn="研究动态">Posts</a><a href="#publications" data-cn="学术论文">Papers</a>
 <button id="lang">中文</button></nav></header>
 <main>
+<div class="layout">
+<div class="primary">
 <section class="profile">
 <div class="banner"></div>
 <div class="bio">
 <img class="portrait" src="assets/profile/bo-xu-avatar.jpeg" alt="Bo Xu">
 <div class="social"><a href="https://www.linkedin.com/in/bo-xu-764854126/">LinkedIn ↗</a><a href="https://scholar.google.com/citations?user=ELfOzcEAAAAJ&amp;hl=en">Scholar ↗</a><a href="https://github.com/JackSyu">GitHub ↗</a><a class="email" href="mailto:xiaoboboer@gmail.com" data-cn="邮件联系">Email</a></div>
 <h1>Bo Xu <span>徐博</span></h1>
+<div class="headline" data-cn="具身智能 · 自动驾驶 · 三维视觉">Embodied AI · Autonomous Driving · 3D Vision</div>
 <strong data-cn="小鹏汽车 · 计算机视觉算法专家 · 北京">Senior Staff Engineer at XPENG · Beijing</strong>
-<p data-cn="我在小鹏负责驾驶视觉语言模型的研发与量产。我正在做 Reality View，研究如何从多路车载视频重建动态场景，合成车载相机没有拍到的视角。我也在可编辑的仿真场景里测试驾驶智能体。只改一块路牌，车辆会改变路线吗？走错了又能怎样恢复？">I build and ship vision-language models for driving at XPENG. I’m developing Reality View to reconstruct dynamic scenes from multiple onboard cameras and render them from new viewpoints. I also test driving agents in editable simulations. If I change a single sign, will the car take a different route? If it takes a wrong turn, can it recover?</p>
-<a class="highlight" href="#publications"><b>NeurIPS 2026</b> <span data-cn="BiDrive · 一次前向生成多条驾驶轨迹">BiDrive · Generating multiple trajectories in one pass</span> ↓</a>
+<p data-cn="我在小鹏负责驾驶视觉语言模型的研发与量产。我正在开发 Reality View，用多路车载视频重建动态场景、合成新视角。我也在研究如何用可编辑的仿真场景测试驾驶智能体，观察它们如何选路、应对障碍并从错误中恢复。">I build and ship vision-language models for driving at XPENG. I’m developing Reality View to reconstruct dynamic scenes from onboard cameras and render new viewpoints. I also use interactive simulations to study how driving agents choose routes, respond to obstacles and recover from mistakes.</p>
+<a class="highlight" href="#publications"><b>NeurIPS 2026</b> <span data-cn="BiDrive · 单次推理生成多条轨迹">BiDrive · Generating multiple trajectories in one pass</span> ↓</a>
 </div></section>
-<div class="layout">
-<aside><section><h3 data-cn="研究方向">Research projects</h3>
-<a href="#sky">SkyDive-Sim <small data-cn="语音交互与闭环仿真">Interactive simulation</small></a>
-<a href="#harness">VLA-Harness <small data-cn="异常恢复与控制权切换">Recovery and control</small></a>
-<a href="#reality">Reality View <small data-cn="新视角合成 · 研究中">Novel view synthesis · Ongoing</small></a></section>
-<section><h3 data-cn="精选论文">Featured paper</h3><a href="#publications"><b>NeurIPS 2026</b><h4>BiDrive</h4>Normalizing Flows are Capable Trajectory Planners ↘</a></section>
+<section class="featured"><h2 data-cn="在研项目">Current research</h2>
+<div class="projects">
+<a href="#sky"><img src="assets/feed/sky.jpg" alt="">SkyDive-Sim<small data-cn="交互式仿真">Interactive simulation</small></a>
+<a href="#harness"><img src="assets/feed/harness.jpg" alt="">VLA-Harness<small data-cn="驾驶异常恢复">Driving recovery</small></a>
+<a href="#reality"><img src="assets/feed/reality.jpg?v=2" alt="">Reality View<small data-cn="新视角合成">Novel view synthesis</small></a>
+</div></section>
+<div id="research"><h2 data-cn="研究动态">Research posts</h2><div id="posts"></div></div>
+</div>
+<aside>
+<section id="focus"><h2 data-cn="研究领域">Research fields</h2>
+<div class="switch"><button id="demos" aria-pressed="true" data-cn="视频">Videos</button><button id="works" aria-pressed="false" data-cn="论文">Papers</button><button id="skills" aria-pressed="false" data-cn="能力">Skills</button></div>
+<div id="bars" aria-live="polite"></div>
+<small id="method" data-cn="按本站收录的成果统计，每项只计入一个主要领域。点击领域查看对应作品。">Each item on this site counts once under its main topic. Select a field to see the work.</small>
+</section>
+<section class="history"><h2 data-cn="工作经历">Experience</h2>
+<div><strong>XPENG</strong><small data-cn="2023 至今 · 驾驶大模型">2023–present · Driving VLMs</small></div>
+<div><strong>OPPO</strong><small data-cn="2020–2023 · 三维视觉与抠图">2020–2023 · 3D vision & matting</small></div>
+<div><strong>XPENG</strong><small data-cn="2019–2020 · 驾驶员意图识别">2019–2020 · Driver intent</small></div>
+<div><strong>BOE</strong><small data-cn="2017–2019 · 端侧视觉">2017–2019 · On-device vision</small></div>
+</section>
+<section class="index"><h2 data-cn="视频目录">Video index</h2><div id="videos"></div></section>
 </aside>
-<div id="research"><h2 data-cn="研究动态">Research feed</h2><div id="posts"></div></div>
 </div>
 <section id="publications"><h2 data-cn="学术论文">Academic papers</h2>
       <div class="toolbar" id="filters">
@@ -37,12 +54,13 @@
         <button class="filter-btn" data-cn="自动驾驶" data-filter="Autonomous Driving">Autonomous Driving</button>
         <button class="filter-btn" data-cn="视频时序定位" data-filter="Temporal Grounding">Temporal Grounding</button>
         <button class="filter-btn" data-cn="图像与视频抠图" data-filter="Matting">Matting</button>
-        <button class="filter-btn" data-cn="语音" data-filter="Speech">Speech</button>
-        <button class="filter-btn" data-cn="视觉" data-filter="Vision">Vision</button>
+        <button class="filter-btn" data-cn="视听语音识别" data-filter="Speech">Audio-visual speech</button>
+        <button class="filter-btn" data-cn="目标检测" data-filter="Detection">Object detection</button>
+        <button class="filter-btn" data-cn="三维人体重建" data-filter="Pose">3D human pose</button>
       </div>
       <div class="pub-grid" id="pubGrid"></div>
 </section>
 <footer>© 2026 Bo Xu <a href="#about" data-cn="回到顶部 ↑">Back to top ↑</a></footer>
 </main>
-<script src="feed.js?v=5"></script><script src="papers.js"></script>
+<script src="feed.js?v=6"></script><script src="papers.js?v=6"></script>
 </body></html>
