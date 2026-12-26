@@ -251,7 +251,7 @@
 
 // One primary topic per post. Paper topics come from the publication records.
 const videoFields = [
-  ['Simulation','仿真与场景重建',['rgb','sky','scan']],
+  ['Simulation','仿真与场景重建',['rgb','weather','sky','scan']],
   ['Driving recovery','驾驶异常恢复',['harness','harness-garage']],
   ['Novel view synthesis','新视角合成',['reality','garage']],
   ['3D animation','三维动画',['earth']]
@@ -269,6 +269,8 @@ function renderFields(){
   document.querySelector('#method').hidden=skills;
   if(skills){
     const evidence=[
+      ['Closed-loop evaluation','闭环仿真评测','Atlas','atlas'],
+      ['Weather variation','天气与光照控制','Real2Sim','weather'],
       ['Interactive simulation','交互式仿真','SkyDive-Sim','sky'],
       ['Scene reconstruction','场景重建','RGB2SIM','rgb'],
       ['Agent recovery','智能体异常恢复','VLA-Harness','harness-garage'],
@@ -282,6 +284,7 @@ function renderFields(){
       return `<a class="skill" href="#${filter?'publications':key}" data-key="${key}"><span>${cn?zh:en}</span><time>${proof} ↗</time></a>`;
     }).join('');
     chart.querySelectorAll('.skill').forEach(a=>a.onclick=()=>{
+      if(a.dataset.key==='atlas') document.querySelector('#atlas').open=true;
       const filter=[...buttons].find(b=>b.dataset.filter===a.dataset.key);
       if(filter)filter.click();
       else if(a.dataset.key==='publications')buttons[0].click();
@@ -322,7 +325,7 @@ function updateSidebar(){
   const cn=document.documentElement.lang==='zh-CN';
   videoIndex.innerHTML=notes.map(n=>{
     const topic=videoNames[n.id];
-    const name=n.id==='earth'?(cn?'流浪地球 3':'The Wandering Earth 3'):n.project;
+    const name=n.id==='weather'&&cn?'Real2Sim · 天气':n.id==='earth'?(cn?'流浪地球 3':'The Wandering Earth 3'):n.project;
     return `<a href="#${n.id}">${name}${topic?' · '+topic[+cn]:''}<time>${n.time}</time></a>`;
   }).join('');
   modes[0].textContent=cn?notes.length+' 条视频':'Videos ('+notes.length+')';

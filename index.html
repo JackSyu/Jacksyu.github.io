@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bo Xu 徐博 · Embodied AI & Autonomous Driving</title>
 <meta name="description" content="Bo Xu at XPENG. Video research notes on SkyDive-Sim, VLA-Harness and Reality View, and academic papers including BiDrive at NeurIPS 2026.">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body id="about">
 <header><nav><a class="brand" href="#about">Bo Xu <span>徐博</span></a>
@@ -22,7 +22,7 @@
 <h1>Bo Xu <span>徐博</span></h1>
 <div class="headline" data-cn="具身智能 · 自动驾驶 · 三维视觉">Embodied AI · Autonomous Driving · 3D Vision</div>
 <strong data-cn="小鹏汽车 · 计算机视觉算法专家 · 北京">Senior Staff Engineer at XPENG · Beijing</strong>
-<p data-cn="我在小鹏负责驾驶视觉语言模型的研发与量产。我正在开发 Reality View，用多路车载视频重建动态场景、合成新视角。我也在研究如何用可编辑的仿真场景测试驾驶智能体，观察它们如何选路、应对障碍并从错误中恢复。">I build and ship vision-language models for driving at XPENG. I’m developing Reality View to reconstruct dynamic scenes from onboard cameras and render new viewpoints. I also use interactive simulations to study how driving agents choose routes, respond to obstacles and recover from mistakes.</p>
+<p data-cn="我有 9 年计算机视觉与多模态研发经验，在小鹏主导驾驶视觉语言模型研发与量产。停车场里，模型根据目的地和沿途画面持续更新导航指令，交给车端 VLA 执行。我正在开发 Reality View，并用可编辑的三维场景研究智能体在视角、光照或通路变化后如何调整行动。">I have nine years of experience in computer vision and multimodal learning. At XPENG, I lead development and deployment of driving vision-language models. In garages, our model updates navigation instructions for the onboard VLA as the vehicle moves. I’m developing Reality View and using editable 3D scenes to study how agents adapt to changes in viewpoint, lighting and access.</p>
 <a class="highlight" href="#publications"><b>NeurIPS 2026</b> <span data-cn="BiDrive · 单次推理生成多条轨迹">BiDrive · Generating multiple trajectories in one pass</span> ↓</a>
 </div></section>
 <section class="featured"><h2 data-cn="在研项目">Current research</h2>
@@ -30,7 +30,11 @@
 <a href="#sky"><img src="assets/feed/sky.jpg" alt="">SkyDive-Sim<small data-cn="交互式仿真">Interactive simulation</small></a>
 <a href="#harness"><img src="assets/feed/harness.jpg" alt="">VLA-Harness<small data-cn="驾驶异常恢复">Driving recovery</small></a>
 <a href="#reality"><img src="assets/feed/reality.jpg?v=2" alt="">Reality View<small data-cn="新视角合成">Novel view synthesis</small></a>
-</div></section>
+</div>
+<details id="atlas"><summary data-cn="Atlas · 从场景编辑到闭环评测">Atlas · From scene editing to closed-loop evaluation</summary>
+<p data-cn="我用 Atlas 把仿真环境、模型推理和行驶记录串起来。运行前先检查路线是否可行，运行时记录模型指令和车辆实际走过的轨迹。比如固定起点、目标和随机种子，只移除一块导向牌，再回放两次行驶，检查车辆在哪个路口改变了选择。">I use Atlas to connect simulation, model inference and driving logs. I check route feasibility before a run and record both model instructions and executed trajectories. For a paired test, I keep the start, goal and random seed fixed, remove one directional sign and replay both runs to see where the routes diverge.</p>
+<a href="#weather" data-cn="查看天气对照 ↓">Compare weather conditions ↓</a></details>
+</section>
 <div id="research"><h2 data-cn="研究动态">Research posts</h2><div id="posts"></div></div>
 </div>
 <aside>
@@ -62,5 +66,5 @@
 </section>
 <footer>© 2026 Bo Xu <a href="#about" data-cn="回到顶部 ↑">Back to top ↑</a></footer>
 </main>
-<script src="feed.js?v=6"></script><script src="papers.js?v=6"></script>
+<script src="feed.js?v=7"></script><script src="papers.js?v=7"></script>
 </body></html>

@@ -126,3 +126,8 @@ nav{gap:12px;font-size:13px}#lang{padding:4px 9px}
 #bars .skill{align-items:center;gap:8px;padding:11px 0;background:white;font-weight:500}
 .skill+.skill{border-top:1px solid var(--line)}
 .skill time{font-size:12px}
+
+#weather video{aspect-ratio:3840/1170}
+#weather .player span{width:clamp(38px,8vw,56px);height:clamp(38px,8vw,56px);font-size:18px}
+#atlas{display:block;border-top:1px solid var(--line);padding-top:12px;margin-right:0}
+#atlas a{display:inline-block;margin-top:10px}

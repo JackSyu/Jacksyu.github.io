@@ -6,6 +6,12 @@ const notes = [
     tags:"#rgb2sim #real2sim #autonomousdriving #simulation #3dreconstruction #digitaltwin",
   },
   {
+    id:'weather', project:'Real2Sim · Weather', time:'0:11',
+    title:['One road, seven simulated conditions', '同一条路，七种仿真天气与光照'],
+    body:['I rebuilt this road as an editable 3D scene. The top left shows the original drive. In the other seven views I can switch between overcast skies, clear weather, daytime rain, dense fog, dusk, night and night rain without rebuilding the road.\n\nWatch the lane markings fade in fog and the tail lights reflect on wet pavement. I can replay the same route to test when a change in visibility starts to affect a driving decision.', '我把这段实拍道路重建为可编辑的三维场景。左上角是实拍，其余七格依次是阴天、晴天、白天大雨、浓雾、傍晚、夜间和夜间大雨。道路只需搭建一次，就能切换天气、时段和灯光。\n\n留意浓雾中逐渐消失的车道线，以及雨夜路面上的尾灯反光。同一条路线可以反复回放，不必等到下雨或起雾再采集，也能测试能见度变化会在什么时候影响模型决策。'],
+    detail:['For an embodied navigation test, I would hold the floor plan, start and goal fixed, vary lighting or occlusion, and measure arrival rate, collisions and recovery attempts. The grid demonstrates scene control. It does not report policy performance.', '迁移到机器人导航时，我会固定室内布局、起点和目标，分别改变光照或遮挡，比较到达率、碰撞次数和恢复尝试次数。八宫格展示的是场景控制能力，尚未测量机器人策略的表现。']
+  },
+  {
     id:'sky', project:'SkyDive-Sim', time:'5:50', source:'7540076673044729856',
     title:["🚀 SkyDive-Sim | An AI-Native Simulation Platform with Full-Duplex Interaction", "🚀 SkyDive-Sim｜支持全双工交互的 AI 原生仿真平台"],
     body:["I'm currently developing SkyDive-Sim, an AI-powered simulation platform that enables real-time creation and manipulation of autonomous driving scenarios through natural conversation.\nThe agent can listen, observe, and execute actions while allowing users to interrupt and modify instructions on the fly.\n\n🎙️ Full-duplex voice interaction\n🚗 Dynamic traffic scenario generation and vehicle control\n🌍 AI-assisted scene editing and real-world map reconstruction\n👁️ Real-time multimodal perception and reasoning\n\nBuilt on CARLA, exploring how multimodal AI agents can accelerate simulation development and autonomous driving validation.\nStill a work in progress. More to come!", "我正在开发 SkyDive-Sim，一个由 AI 驱动的仿真平台。通过自然对话，就能实时创建和调整自动驾驶场景。\n智能体可以一边听、一边观察和执行操作，用户随时都能打断它、修改指令。\n\n🎙️ 全双工语音交互\n🚗 动态交通场景生成和车辆控制\n🌍 AI 辅助场景编辑与真实世界地图重建\n👁️ 实时多模态感知与推理\n\n我在 CARLA 上搭建了这个平台，探索多模态智能体如何加快仿真开发和自动驾驶验证。\n还在开发中，后续会继续分享！"],
@@ -87,6 +93,7 @@ document.querySelector('#posts').innerHTML = notes.map(n=>`
       <video playsinline preload="none"  controls poster="assets/feed/${n.id}.jpg${n.project==="Reality View"?"?v=2":""}" src="assets/feed/${n.id}.mp4${n.project==="Reality View"?"?v=2":""}" aria-label="${n.project} demo"></video>
       <button aria-label="Play ${n.project}"><span>▶</span><small>${n.time}</small></button>
     </div>
+    ${n.id==='weather'?'<div class="weather-links"><a class="source" href="assets/feed/weather.jpg" target="_blank" rel="noopener" data-cn="放大查看八宫格 ↗">Full-resolution grid ↗</a><a class="source" href="#atlas" data-cn="Atlas 评测方法 ↑">Atlas evaluation ↑</a></div>':''}
     ${n.id==='reality'?'<div><button class="source" data-seek="6" data-cn="0:06 俯视对照">0:06 Overhead comparison</button><button class="source" data-seek="17" data-cn="0:17 路口多视角">0:17 Intersection views</button></div>':''}
     ${n.id==='garage'?'<div><button class="source" data-seek="12" data-cn="0:12 地库去顶">0:12 Cutaway</button><button class="source" data-seek="24" data-cn="0:24 定格环绕">0:24 Frozen orbit</button></div>':''}
     ${n.id==='sky'?'<div><button class="source" data-seek="174" data-cn="2:54 添加高架桥">2:54 Add an overpass</button><button class="source" data-seek="215" data-cn="3:35 切换地库">3:35 Garage</button><button class="source" data-seek="303" data-cn="5:03 行人突现">5:03 Pedestrian</button></div>':''}
@@ -136,3 +143,10 @@ document.querySelectorAll('[data-seek]').forEach(btn=>btn.onclick=()=>{
   else video.addEventListener('loadedmetadata',seek,{once:true});
   video.play().catch(()=>video.nextElementSibling.hidden=true);
 });
+
+function revealAtlas(){
+  if(location.hash==='#atlas') document.getElementById('atlas').open=true;
+}
+addEventListener('hashchange',revealAtlas);
+document.querySelectorAll('a[href="#atlas"]').forEach(a=>a.addEventListener('click',()=>document.getElementById('atlas').open=true));
+revealAtlas();
