@@ -27,7 +27,7 @@ const notes = [
   {
     id:'reality',project:'Reality View',time:'0:31',
     title:['How does a street change as the camera rises?', '把相机从车后升到路口上空，会看见什么？'],
-    body:['I start behind the car on a tree-lined avenue, then lift the virtual camera to seven meters. At 0:17, watch the bus and the crosswalk from two heights and a moving orbit. The comparison shots pair each synthesized view with the 3D Gaussian splatting input and the real front camera.', '先在林荫道上跟车，再把虚拟相机升到 7 米。第 17 秒开始，留意路口的公交车和斑马线，比较 7.5 米、12.5 米跟车视角和动态环绕下的遮挡变化。对照镜头里，左侧是合成视角，右侧是 3DGS 输入和实拍前视。'],
+    body:['I’m developing Reality View, an offline prototype for reconstructing dynamic scenes from multi-camera driving footage. I’m studying how well it preserves the positions of moving vehicles as the virtual camera rises above traffic.\n\nHere I lift the camera from behind the car to seven meters above the avenue. At 0:17, watch the bus and the crosswalk from two heights and a moving orbit. The comparison shots pair each synthesized view with the 3D Gaussian splatting input and the real front camera.', '我正在开发 Reality View，用多路车载视频重建动态驾驶场景。目前我在用离线原型验证一个问题：当虚拟相机升到车流上方，画面中车辆的相对位置还能保持准确吗？\n\n这段演示从林荫道跟车开始，再把虚拟相机升到 7 米。第 17 秒开始，留意路口的公交车和斑马线，比较 7.5 米、12.5 米跟车视角和动态环绕下的遮挡变化。对照镜头里，左侧是合成视角，右侧是 3DGS 输入和实拍前视。'],
     detail:['I use calibrated cameras, depth and geometry to trace pixels back to the source views. I slowed the comparison shots to half speed to make changes along lane markings and vehicle edges easier to see.', '我结合相机标定、深度和几何先验，把像素追溯到实拍视角。对照片段以半速播放，方便观察车道线和车身边缘的变化。']
   },
   {
@@ -39,7 +39,7 @@ const notes = [
   {
     id:'garage',project:'Reality View',time:'0:28',
     title:['Inside a garage, what does the ceiling hide?', '拿掉地库顶板，能看清车与立柱的距离吗？'],
-    body:['I follow the car down the aisle, then remove the ceiling in the reconstruction to look down from seven meters. Watch the pillars and parking lines in the side-by-side views. In the final shot I freeze the scene and move only the camera.', '从低位跟车和车侧环绕开始，第 12 秒切到去顶后的 7 米俯视。对照实拍前视，看看立柱、车位线和车身的相对位置。最后一个镜头里，我固定了场景时间，只让相机绕车移动。'],
+    body:['In Reality View, I’m also studying how occlusion affects reconstruction in tight spaces. When a pillar hides a parking line from one camera, can another view help recover its position?\n\nAt 0:12, I remove the ceiling in the reconstruction to look down from seven meters. Watch the pillars and parking lines in the side-by-side views. In the final shot I freeze the scene and move only the camera.', '我也在用 Reality View 研究狭窄空间里的遮挡问题。一根立柱挡住了某个镜头里的车位线，能否通过其他相机的画面还原它的位置？\n\n这段演示从低位跟车和车侧环绕开始，第 12 秒切到去顶后的 7 米俯视。对照实拍前视，看看立柱、车位线和车身的相对位置。最后一个镜头里，我固定了场景时间，只让相机绕车移动。'],
     detail:['The two half-speed comparisons show the synthesized view on the left, the 3D Gaussian splatting input above right and the original front camera below it. The front camera is a reference from a different viewpoint.', '两段半速对照中，左侧是合成视角，右上是 3DGS 输入，右下是同一时刻的实拍前视。实拍画面和合成画面的机位不同。']
   },
   {
