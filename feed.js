@@ -6,6 +6,11 @@ const notes = [
     tags:"#rgb2sim #real2sim #autonomousdriving #simulation #3dreconstruction #digitaltwin",
   },
   {
+    id:'city', project:'RGB2SIM', time:'0:31',
+    title:['RGB2SIM | Reconstructing an urban street', 'RGB2SIM｜城区道路重建'],
+    body:['What changes when the same street goes from sunshine to snow? I reconstructed this stretch of urban road from RGB footage, then varied the weather and lighting in the 3D scene.\n\nWatch the reflections under the cars in the rain, the overhead signs fading into fog, and the lane markings disappearing under snow. Reusing the road layout lets me design repeatable tests of how driving models respond to changes in visibility.', '同一条城区道路，从晴天到雨雪，哪些线索最先看不清？我用实拍 RGB 视频重建了这段城区道路，在同一个三维场景里切换天气和光照。\n\n留意雨天车底的倒影、雾中逐渐模糊的指路牌，以及被积雪覆盖的车道线。复用同一套路网，可以反复测试能见度变化如何影响驾驶模型的判断。']
+  },
+  {
     id:'weather', project:'Real2Sim · Weather', time:'0:11',
     title:['One road, seven simulated conditions', '同一条路，七种仿真天气与光照'],
     body:['I rebuilt this road as an editable 3D scene. The top left shows the original drive. In the other seven views I can switch between overcast skies, clear weather, daytime rain, dense fog, dusk, night and night rain without rebuilding the road.\n\nWatch the lane markings fade in fog and the tail lights reflect on wet pavement. I can replay the same route to test when a change in visibility starts to affect a driving decision.', '我把这段实拍道路重建为可编辑的三维场景。左上角是实拍，其余七格依次是阴天、晴天、白天大雨、浓雾、傍晚、夜间和夜间大雨。道路只需搭建一次，就能切换天气、时段和灯光。\n\n留意浓雾中逐渐消失的车道线，以及雨夜路面上的尾灯反光。同一条路线可以反复回放，不必等到下雨或起雾再采集，也能测试能见度变化会在什么时候影响模型决策。'],
@@ -93,6 +98,7 @@ document.querySelector('#posts').innerHTML = notes.map(n=>`
       <video playsinline preload="none"  controls poster="assets/feed/${n.id}.jpg${n.project==="Reality View"?"?v=2":""}" src="assets/feed/${n.id}.mp4${n.project==="Reality View"?"?v=2":""}" aria-label="${n.project} demo"></video>
       <button aria-label="Play ${n.project}"><span>▶</span><small>${n.time}</small></button>
     </div>
+    ${n.id==='city'?'<div><button class="source" data-seek="11" data-cn="0:11 夜景">0:11 Night</button><button class="source" data-seek="13" data-cn="0:13 雨天">0:13 Rain</button><button class="source" data-seek="19" data-cn="0:19 浓雾">0:19 Fog</button><button class="source" data-seek="25" data-cn="0:25 雪景">0:25 Snow</button></div>':''}
     ${n.id==='weather'?'<div class="weather-links"><a class="source" href="assets/feed/weather.jpg" target="_blank" rel="noopener" data-cn="放大查看八宫格 ↗">Full-resolution grid ↗</a><a class="source" href="#atlas" data-cn="Atlas 评测方法 ↑">Atlas evaluation ↑</a></div>':''}
     ${n.id==='reality'?'<div><button class="source" data-seek="6" data-cn="0:06 俯视对照">0:06 Overhead comparison</button><button class="source" data-seek="17" data-cn="0:17 路口多视角">0:17 Intersection views</button></div>':''}
     ${n.id==='garage'?'<div><button class="source" data-seek="12" data-cn="0:12 地库去顶">0:12 Cutaway</button><button class="source" data-seek="24" data-cn="0:24 定格环绕">0:24 Frozen orbit</button></div>':''}

@@ -251,12 +251,13 @@
 
 // One primary topic per post. Paper topics come from the publication records.
 const videoFields = [
-  ['Simulation','仿真与场景重建',['rgb','weather','sky','scan']],
+  ['Simulation','仿真与场景重建',['rgb','city','weather','sky','scan']],
   ['Driving recovery','驾驶异常恢复',['harness','harness-garage']],
   ['Novel view synthesis','新视角合成',['reality','garage']],
   ['3D animation','三维动画',['earth']]
 ];
 const videoNames = {
+  rgb:['Garage','地库'], city:['Urban street','城区道路'],
   harness:['Road','道路'], 'harness-garage':['Garage','地库'],
   reality:['Street','街景'],garage:['Garage','地库']
 };
